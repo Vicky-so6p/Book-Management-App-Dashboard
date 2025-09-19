@@ -101,12 +101,11 @@ function App() {
     });
   }, [books, searchQuery, genreFilter, statusFilter]);
 
-  // ** CHANGE IS HERE **
-  // This creates a dynamic list of unique genres from your books data
+
   const genres = useMemo(() => {
     if (!books) return [];
     const allGenres = books.map(book => book.genre);
-    return [...new Set(allGenres)]; // Creates an array of unique genres
+    return [...new Set(allGenres)]; 
   }, [books]);
 
   return (
@@ -151,8 +150,6 @@ function App() {
                   onChange={(e) => setGenreFilter(e.target.value)}
                 >
                   <MenuItem value=""><em>All</em></MenuItem>
-                  {/* ** AND CHANGE IS HERE ** */}
-                  {/* This now maps over the dynamic list */}
                   {genres.map((genre) => (
                     <MenuItem key={genre} value={genre}>{genre}</MenuItem>
                   ))}
