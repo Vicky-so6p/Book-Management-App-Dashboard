@@ -15,7 +15,7 @@ import {
   Button,
   IconButton,
   ToggleButton,
-  ToggleButtonGroup, 
+  ToggleButtonGroup,
 } from '@mui/material';
 import Grid from '@mui/material/Grid';
 import Brightness4Icon from '@mui/icons-material/Brightness4';
@@ -25,7 +25,7 @@ import ViewListIcon from '@mui/icons-material/ViewList';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { getBooks, deleteBook } from './services/api';
 import BookTable from './components/BookTable';
-import BookGrid from './components/BookGrid'; 
+import BookGrid from './components/BookGrid';
 import BookFormModal from './components/BookFormModal';
 import { lightAcademiaTheme, darkAcademiaTheme } from './theme';
 import { Toaster, toast } from 'react-hot-toast';
@@ -79,8 +79,8 @@ function App() {
   };
   
   const handleEditClick = (book) => {
-    setEditingBook(book); 
-    setModalOpen(true);  
+    setEditingBook(book);
+    setModalOpen(true);
   };
 
   const handleDelete = (book) => {
@@ -101,12 +101,20 @@ function App() {
     });
   }, [books, searchQuery, genreFilter, statusFilter]);
 
+  // ** CHANGE IS HERE **
+  // This creates a dynamic list of unique genres from your books data
+  const genres = useMemo(() => {
+    if (!books) return [];
+    const allGenres = books.map(book => book.genre);
+    return [...new Set(allGenres)]; // Creates an array of unique genres
+  }, [books]);
+
   return (
     <ThemeProvider theme={theme}>
       <Toaster position="top-center" />
       <CssBaseline />
       <Container maxWidth={false}>
-        <Box sx={{ my: 4 }}>
+        <Box sx={{ my: 4, px: 2 }}>
           <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 4 }}>
             <Typography variant="h4" component="h1">Book Management</Typography>
             <Stack direction="row" spacing={1} alignItems="center">
@@ -120,7 +128,7 @@ function App() {
               <Button variant="contained" onClick={handleOpenModal}>
                 Add New Book
               </Button>
-              </Stack>
+            </Stack>
           </Stack>
 
           <Grid container spacing={2} sx={{ mb: 4 }}>
@@ -143,8 +151,11 @@ function App() {
                   onChange={(e) => setGenreFilter(e.target.value)}
                 >
                   <MenuItem value=""><em>All</em></MenuItem>
-                  <MenuItem value="Fiction">Fiction</MenuItem>
-                  <MenuItem value="Dystopian">Dystopian</MenuItem>
+                  {/* ** AND CHANGE IS HERE ** */}
+                  {/* This now maps over the dynamic list */}
+                  {genres.map((genre) => (
+                    <MenuItem key={genre} value={genre}>{genre}</MenuItem>
+                  ))}
                 </Select>
               </FormControl>
             </Grid>
