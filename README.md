@@ -2,8 +2,6 @@
 
 A dynamic and feature-rich single-page application for managing a book inventory. This project was built with React.js and Material UI, featuring a full suite of CRUD operations, a mock API backend, and a sophisticated, user-customizable interface designed with a "Light & Dark Academia" aesthetic.
 
-**[Insert a high-quality screenshot or GIF of the final application here. The grid view in dark mode would look great!]**
-
 ---
 
 ## ✨ Features
@@ -42,8 +40,8 @@ A dynamic and feature-rich single-page application for managing a book inventory
 
 1.  **Clone the repository:**
     ```bash
-    git clone [https://github.com/YOUR_USERNAME/YOUR_REPOSITORY_NAME.git](https://github.com/YOUR_USERNAME/YOUR_REPOSITORY_NAME.git)
-    cd YOUR_REPOSITORY_NAME
+    git clone https://github.com/Vicky-so6p/Book-Management-App-Dashboard.git
+    cd Book-Management-App-Dashboard
     ```
 
 2.  **Install dependencies:**
